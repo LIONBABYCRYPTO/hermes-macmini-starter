@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hermes Gateway — launchd plist
+  =============================================================================
+  Auto-starts Hermes Agent gateway on macOS boot and keeps it running.
+  Install:
+    cp ai.hermes.gateway.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/ai.hermes.gateway.plist
+
+  Check status:
+    launchctl list ai.hermes.gateway
+
+  View logs:
+    tail -f ~/Library/Logs/hermes-gateway.log
+
+  Stop:
+    launchctl unload ~/Library/LaunchAgents/ai.hermes.gateway.plist
+  =============================================================================
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.hermes.gateway</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/REPLACE_WITH_USERNAME/.hermes/hermes</string>
+    <string>gateway</string>
+    <string>start</string>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Users/REPLACE_WITH_USERNAME/.hermes</string>
+    <key>HOME</key>
+    <string>/Users/REPLACE_WITH_USERNAME</string>
+    <key>HERMES_HOME</key>
+    <string>/Users/REPLACE_WITH_USERNAME/.hermes</string>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/REPLACE_WITH_USERNAME/.hermes</string>
+
+  <!-- Start on boot -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Keep alive — restart if it crashes -->
+  <key>KeepAlive</key>
+  <true/>
+
+  <!-- Throttle restarts to prevent crash loops -->
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+
+  <!-- Log files -->
+  <key>StandardOutPath</key>
+  <string>/Users/REPLACE_WITH_USERNAME/Library/Logs/hermes-gateway.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/REPLACE_WITH_USERNAME/Library/Logs/hermes-gateway.log</string>
+</dict>
+</plist>

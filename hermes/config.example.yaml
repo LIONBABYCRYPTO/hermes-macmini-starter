@@ -1,0 +1,76 @@
+# =============================================================================
+# Hermes Agent — Example Config
+# =============================================================================
+# Copy to ~/.hermes/config.yaml, customize, and restart.
+# Full docs: https://hermes-agent.nousresearch.com/docs
+#
+# This is a production-ready config for a 24/7 Mac Mini deployment.
+# =============================================================================
+
+gateway:
+  enabled: true
+  port: 8081
+
+# ---- Main Provider ----
+# Pick ONE primary provider. Examples below.
+
+# Option A: DeepSeek API (cheap, fast, 1M context)
+provider: deepseek
+model: deepseek-chat
+env_config_key: HERMES_DEEPSEEK_API_KEY
+
+# Option B: OpenRouter (access to 300+ models)
+# provider: openrouter
+# model: deepseek/deepseek-chat
+# env_config_key: HERMES_OPENROUTER_API_KEY
+
+# Option C: Anthropic (Claude — most capable but priciest)
+# provider: anthropic
+# model: claude-sonnet-4
+# env_config_key: HERMES_ANTHROPIC_API_KEY
+
+# ---- Fallback Providers ----
+# If the primary fails, Hermes tries fallbacks in order.
+# Remove or comment out any you don't use.
+
+# provider_fallbacks:
+#   - provider: deepseek
+#     model: deepseek-chat
+#     env_config_key: HERMES_DEEPSEEK_API_KEY
+#   - provider: openrouter
+#     model: qwen/qwq-32b:free
+#     env_config_key: HERMES_OPENROUTER_API_KEY
+
+# ---- Session & Memory ----
+session_reset:
+  mode: idle
+  timeout: 0  # 0 = never reset (24/7 agent mode)
+
+memory:
+  enabled: true
+  persistence: disk
+
+# ---- Skills ----
+skills:
+  auto_load: true
+  directories:
+    - ~/.hermes/skills/
+
+# ---- Tools ----
+tools:
+  enabled:
+    - terminal
+    - web_search
+    - web_extract
+    - file
+    - code_exec
+    - vision
+
+# ---- Platforms (optional) ----
+# platforms:
+#   telegram:
+#     enabled: true
+#     bot_token_env_key: HERMES_TELEGRAM_BOT_TOKEN
+#   discord:
+#     enabled: true
+#     bot_token_env_key: HERMES_DISCORD_BOT_TOKEN
